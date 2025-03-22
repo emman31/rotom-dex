@@ -1,0 +1,9 @@
+#!/bin/bash
+source .env
+
+docker run --rm --name composer \
+    --interactive \
+    --volume $(pwd):/app \
+    --workdir /app \
+    --user ${HOST_UID}:${HOST_GID} \
+    composer composer $*
