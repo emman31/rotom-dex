@@ -8,3 +8,26 @@ services:
       - '8000:80'
     volumes:
       - './src/backend:/var/www/html'
+    networks:
+      - rotom-dex
+  database:
+    container_name: 'rotom-dex-database'
+    hostname: 'rotom-dex.database.docker'
+    user: "${HOST_GID:?Set the HOST_GID variable in the .env file}:${HOST_UID:?Set the HOST_UID variable in the .env file}"
+    build:
+        context: './docker/backend-database'
+        dockerfile: './Dockerfile'
+    env_file:
+      - './.env'
+    environment:
+      MARIADB_ROOT_PASSWORD: "${DATABASE_ROOT_PASSWORD:?Set the DATABASE_ROOT_PASSWORD variable in the .env file}"
+      MARIADB_DATABASE: "${BACKEND_DB_NAME:?Set the BACKEND_DB_NAME variable in the .env file}"
+      MARIADB_USER: "${BACKEND_DB_USERNAME:?Set the BACKEND_DB_USERNAME variable in the .env file}"
+      MARIADB_PASSWORD: "${BACKEND_DB_PASSWORD:?Set the BACKEND_DB_PASSWORD variable in the .env file}"
+    volumes:
+      - './volumes/database:/var/lib/mysql'
+    networks:
+      - rotom-dex
+networks:
+  rotom-dex:
+    name: rotom-dex-network
