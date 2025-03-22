@@ -1,0 +1,10 @@
+services:
+  backend:
+    container_name: 'rotom-dex-backend'
+    build:
+        context: './docker/backend-php-apache'
+        dockerfile: './Dockerfile'
+    ports:
+      - '8000:80'
+    volumes:
+      - './src/backend:/var/www/html'
