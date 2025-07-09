@@ -5,7 +5,7 @@ It's Rotom!
 ## Install Dependencies
 ```bash
 sudo apt-get install apache2
-sudo a2enmod proxy ssl
+sudo a2enmod proxy proxy_http ssl
 ```
 
 ## Create self-signed certificate.

@@ -4,6 +4,11 @@ services:
     build:
         context: './docker/backend-php-apache'
         dockerfile: './Dockerfile'
+        args:
+          - HOST_GID=${HOST_GID:?Set the HOST_GID variable in the .env file}
+          - HOST_UID=${HOST_UID:?Set the HOST_UID variable in the .env file}
+    env_file:
+      - './.env'
     ports:
       - '8000:80'
     volumes:
