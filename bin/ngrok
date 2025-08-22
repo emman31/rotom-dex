@@ -1,0 +1,4 @@
+#!/bin/bash
+source .env
+
+docker run --net=host -it -e NGROK_AUTHTOKEN=${NGROK_TOKEN} ngrok/ngrok:latest http 3000

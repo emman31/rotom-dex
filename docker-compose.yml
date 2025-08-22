@@ -33,6 +33,22 @@ services:
       - './volumes/database:/var/lib/mysql'
     networks:
       - rotom-dex
+  discord-bot:
+    container_name: 'discord-bot'
+    build:
+        context: './docker/discord-bot'
+        dockerfile: './Dockerfile'
+    ports:
+      - '3000:3000'
+    volumes:
+      - './src/discord-bot:/usr/src/app'
+    environment:
+      - APP_ID=${DISCORD_APP_ID:?Set the DISCORD_APP_ID variable in the .env file}
+      - DISCORD_TOKEN=${DISCORD_TOKEN:?Set the DISCORD_TOKEN variable in the .env file}
+      - PUBLIC_KEY=${DISCORD_PUBLIC_KEY:?Set the DISCORD_PUBLIC_KEY variable in the .env file}
+    networks:
+      - rotom-dex
+
 networks:
   rotom-dex:
     name: rotom-dex-network

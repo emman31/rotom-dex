@@ -1,0 +1,9 @@
+#!/bin/bash
+source .env
+
+docker run --rm --name node \
+    --interactive \
+    --volume $(pwd):/app \
+    --workdir /app \
+    --user ${HOST_UID}:${HOST_GID} \
+    node:${NODE_VERSION} $*

@@ -24,3 +24,8 @@ sudo systemctl restart apache2
 ```bash
 make install
 ```
+
+# local dev
+1. Make a ngrok account, get a token, ad it in .env
+2. Launch the ngrok tunnel with `make dev-tunnel`
+3. Update the endpoint in the discord application (https://discord.com/developers/applications/APP_ID/information)
