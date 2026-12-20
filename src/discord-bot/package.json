@@ -1,8 +1,8 @@
 {
-  "name": "nests-bot",
+  "name": "discord-bot",
   "private": true,
   "version": "1.0.0",
-  "description": "Discord bot for nests",
+  "description": "Discord bot for rotom-dex",
   "main": "app.js",
   "type": "module",
   "engines": {
