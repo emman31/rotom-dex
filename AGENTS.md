@@ -5,3 +5,5 @@
 - Do not normalize generated or binary data under excluded build/runtime directories; the script skips `.git`, `node_modules`, `vendor`, `volumes`, `cache`, and `logs`, and ignores files containing NUL bytes.
 - Always use Bash as the scripting language for shell scripts and command-line automation in this repository.
 - Preserve the existing file encoding and formatting apart from line endings.
+- Do not execute git commands unless necessary.
+- Do not make changes that are not related to the task.
