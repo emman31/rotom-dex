@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+PROJECT_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+CHECK_ONLY=false
+
+if [[ "${1:-}" == "--check" ]]; then
+    CHECK_ONLY=true
+elif [[ $# -gt 0 ]]; then
+    echo "Usage: $0 [--check]" >&2
+    exit 2
+fi
+
+changed=()
+while IFS= read -r -d '' file; do
+    # Skip files containing NUL bytes (binary data).
+    if ! perl -0777 -ne 'exit(index($_, "\0") == -1 ? 0 : 1)' "$file"; then
+        continue
+    fi
+
+    # Perl returns success when a CR byte is present.
+    if perl -0777 -ne 'exit(index($_, "\r") == -1 ? 1 : 0)' "$file"; then
+        relative_path="${file#"$PROJECT_ROOT"/}"
+        changed+=("$relative_path")
+
+        if [[ "$CHECK_ONLY" == false ]]; then
+            perl -pi -e 's/\r\n/\n/g; s/\r/\n/g' "$file"
+        fi
+    fi
+done < <(
+    find "$PROJECT_ROOT" \
+        -type d \( \
+            -name .git -o \
+            -name node_modules -o \
+            -name vendor -o \
+            -name volumes -o \
+            -name cache -o \
+            -name logs -o \
+            -name __pycache__ \
+        \) -prune -o \
+        -type f -print0
+)
+
+if [[ "$CHECK_ONLY" == true ]]; then
+    if (( ${#changed[@]} > 0 )); then
+        echo "Files with non-LF line endings:" >&2
+        printf '  %s\n' "${changed[@]}" >&2
+        exit 1
+    fi
+    echo "All checked text files use LF line endings."
+else
+    echo "Normalized ${#changed[@]} text file(s) to LF."
+    if (( ${#changed[@]} > 0)); then
+        printf '  %s\n' "${changed[@]}"
+    fi
+fi

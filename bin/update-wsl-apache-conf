@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_ROOT="$(cd -- "$SCRIPT_DIR/.." && pwd)"
+SOURCE="$PROJECT_ROOT/rotom-dex.host.conf"
+TARGET="/etc/apache2/sites-available/rotom-dex.conf"
+
+if [[ ! -f "$SOURCE" ]]; then
+    echo "Source Apache configuration not found: $SOURCE" >&2
+    exit 1
+fi
+
+if [[ "$EUID" -ne 0 ]]; then
+    echo "Run this script with sudo, for example: sudo $0" >&2
+    exit 1
+fi
+
+install -o root -g root -m 0644 "$SOURCE" "$TARGET"
+a2ensite rotom-dex.conf
+apachectl configtest
+systemctl reload apache2
+
+echo "Updated and reloaded WSL Apache configuration from $SOURCE"

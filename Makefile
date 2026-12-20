@@ -9,7 +9,7 @@ stop:
 
 install:
 	@docker compose --file docker-compose.yml down --remove-orphans -v
-	@docker compose --file docker-compose.yml build --no-cache --pull
+	@docker compose --file docker-compose.yml build
 	@docker compose --file docker-compose.yml up --detach --wait
 
 install-bot:

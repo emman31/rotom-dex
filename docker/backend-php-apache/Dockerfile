@@ -35,6 +35,7 @@ RUN update-ca-certificates; \
     docker-php-ext-install json; \
     docker-php-ext-install zip; \
     docker-php-ext-install bcmath; \
+    a2enmod rewrite; \
     sed -i 's/^User.*/User apache/' /etc/apache2/apache2.conf; \
     sed -i 's/^Group.*/Group apache/' /etc/apache2/apache2.conf; \
     sed -i "s/((ServerName))/${BACKEND_URL}/" /etc/apache2/sites-available/bim-backend.conf; \

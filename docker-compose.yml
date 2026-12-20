@@ -1,6 +1,7 @@
 services:
   backend:
     container_name: 'rotom-dex-backend'
+    hostname: 'rotom-dex.backend.docker'
     build:
         context: './docker/backend-php-apache'
         dockerfile: './Dockerfile'
@@ -52,3 +53,6 @@ services:
 networks:
   rotom-dex:
     name: rotom-dex-network
+    ipam:
+      config:
+        - subnet: 172.30.0.0/16
