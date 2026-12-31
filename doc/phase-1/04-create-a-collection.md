@@ -8,6 +8,7 @@ As a user, I can create a custom collection or choose a supported predefined mod
 
 - The user can create a custom collection or select an available predefined model.
 - The new collection belongs to the signed-in user.
+- A user can access and change only their own collections.
 - The collection defines whether its targets require Pokédex registration, storage, or both.
 - Its targets identify catalog entries and standard or shiny variants; a predefined model initializes the targets it supports.
 - Collection definitions, target sets, and requirements are stored as regular collection data, not as Pokémon Record events.
